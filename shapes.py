@@ -30,6 +30,15 @@ def make_hex(n, pitch):
                 points.append((x, y))
     return points
 
-grid = make_hex(9, 6)
+def make_ring(count, pitch):
+    radius = pitch / (2 * math.sin(math.pi / count))
+    points = []
+    for i in range(count):
+        angle = 2 * math.pi * i / count
+        points.append((radius * math.cos(angle), radius * math.sin(angle))) #polar -> cartisan (x=rsin(theta), y=rcos(theta))
+    return points
+
+
+grid = make_ring(90, 6)
 print(len(grid)) 
 show(grid)
