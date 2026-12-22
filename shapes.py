@@ -20,6 +20,16 @@ def show(points):
 
     plt.show()
 
-grid = make_grid(6, 6, 10)
+def make_hex(n, pitch):
+    points = []
+    for q in range(-(n - 1), n):
+        for r in range(-(n - 1), n):
+            if abs(q + r) <= n - 1:          # keeps only the hexagon's shape
+                x = pitch * (q + r / 2)
+                y = pitch * (math.sqrt(3) / 2) * r
+                points.append((x, y))
+    return points
+
+grid = make_hex(9, 6)
 print(len(grid)) 
 show(grid)
