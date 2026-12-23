@@ -85,3 +85,24 @@ assert len(make_grid(6, 6, 10)) == 36
 assert len(make_hex(4, 10)) == 37
 assert len(make_ring(16, 10)) == 16
 assert abs(smallest_gap(make_hex(4, 10)) - 10) < 0.001
+
+def reading_order(points):
+    numbers = list(range(len(points)))
+    numbers.sort(key=lambda i: (-round(points[i][1], 3), points[i][0]))
+    return numbers
+
+def pins_needed(n_leds):
+    pins = 2
+    while pins * (pins - 1) < n_leds:
+        pins += 1
+    return pins
+
+def all_pairs(pins):
+    pairs = []
+    for a in range(pins):
+        for b in range(pins):
+            if a != b:
+                pairs.append((a, b))     # (a, b) means LED between pin a (+) and pin b (-)
+    return pairs
+
+print(all_pairs(pins_needed(37)))   # 7
