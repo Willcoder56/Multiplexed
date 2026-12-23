@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import math
+import json
 
 def make_grid(rows, cols, pitch): 
     points = []
@@ -61,6 +62,26 @@ def points_along_outline(corners, pitch):
             points.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1)))
     return points
 
-star = points_along_outline(star_corners(30), 6.2)
 
-show(star)
+def save_layout(points, filename):
+    with open(filename, "w") as f:
+        json.dump(points, f)
+
+def load_layout(filename):
+    with open(filename) as f:
+        data = json.load(f)
+    return [tuple(p) for p in data]       # JSON turns tuples into lists, so convert back
+
+def smallest_gap(points):
+    best = 999999
+    for i in range(len(points)):
+        for j in range(i + 1, len(points)):
+            d = math.dist(points[i], points[j])
+            if d < best:
+                best = d
+    return best
+
+assert len(make_grid(6, 6, 10)) == 36
+assert len(make_hex(4, 10)) == 37
+assert len(make_ring(16, 10)) == 16
+assert abs(smallest_gap(make_hex(4, 10)) - 10) < 0.001
