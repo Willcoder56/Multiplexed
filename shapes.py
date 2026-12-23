@@ -38,7 +38,29 @@ def make_ring(count, pitch):
         points.append((radius * math.cos(angle), radius * math.sin(angle))) #polar -> cartisan (x=rsin(theta), y=rcos(theta))
     return points
 
+def star_corners(outer_radius, inner_ratio=0.382):
+    corners = []
+    for i in range(10):
+        angle = math.pi / 2 + i * math.pi / 5          # first corner points up
+        if i % 2 == 0:
+            radius = outer_radius
+        else:
+            radius = outer_radius * inner_ratio
+        corners.append((radius * math.cos(angle), radius * math.sin(angle)))
+    return corners
 
-grid = make_ring(90, 6)
-print(len(grid)) 
-show(grid)
+def points_along_outline(corners, pitch):
+    points = []
+    for i in range(len(corners)):
+        x1, y1 = corners[i]
+        x2, y2 = corners[(i + 1) % len(corners)]       # % wraps the last corner to the first
+        length = math.dist((x1, y1), (x2, y2))
+        steps = max(1, round(length / pitch))
+        for s in range(steps):                          # skip the far end; the next edge starts there
+            t = s / steps
+            points.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1)))
+    return points
+
+star = points_along_outline(star_corners(30), 6.2)
+
+show(star)
